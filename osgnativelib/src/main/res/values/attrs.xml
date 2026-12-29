@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="BaseEglView">
+        <attr name="osgName" format="string" />
+        <attr name="singlePointer" format="boolean" />
+    </declare-styleable>
+</resources>
