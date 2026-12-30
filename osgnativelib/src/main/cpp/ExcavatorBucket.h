@@ -20,15 +20,19 @@
 class ExcavatorBucket {
 public:
     struct Params {
-        float width          = 1.05f;  // 斗宽（X）
-        float depth          = 0.95f;  // 斗深（Z 方向，从背板到斗口）
-        float height         = 0.90f;  // 斗高（Y 方向）
-        float plateThickness = 0.025f; // 钢板厚度
-        float mountWidth     = 0.36f;  // 左右安装耳板中心距
-        float pinRadius      = 0.055f; // 安装销半径
-        int   toothCount     = 5;      // 斗齿数（0 表示不画齿）
-        float toothLength    = 0.16f;  // 斗齿前伸长度
-        float toothWidth     = 0.10f;  // 单齿宽度
+        float width           = 1.05f;   // 斗宽（X）
+        float length          = 1.50f;   // 斗高（Y 方向）
+        float kdepth          = 0.95f;   // 斗深（产尖到k点距离）
+        float mountLength     = 0.36f;   // 前后安装销中心距
+        float thickness       = 0.02f;   // 板厚 t（斗体板与耳板通用）
+
+        float angleDegPin     = 108.0f;  // 产尖到主安装轴到前安装轴角度
+        float angleDegK       = 108.0f;  // 主安装轴到产尖到K点角度
+
+        int   toothCount      = 5;       // 斗齿数 （0 表示不画齿）
+        float toothLength     = 0.10f;   // 斗齿前伸长度
+        float toothWidth      = 0.10f;   // 单齿宽度
+        float toothHeight     = 0.04f;   // 单齿根部高度
 
         osg::Vec4 bodyColor = osg::Vec4(1.00f, 0.85f, 0.14f, 1.0f);
         osg::Vec4 edgeColor = osg::Vec4(0.59f, 0.58f, 0.59f, 1.0f);

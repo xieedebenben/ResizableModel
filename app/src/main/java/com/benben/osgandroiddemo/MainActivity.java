@@ -23,10 +23,10 @@ public class MainActivity extends AppCompatActivity {
 
     /**
      * 机型名称（下标与 native 端 buildPartScene 的 modelId 一致）：
-     * 0 装载机、1 挖掘机、2 平地机、3 推土机、4 GNSS 天线。
+     * 0 装载机、1 挖掘机、2 平地机、3 推土机、4 压路机、5 GNSS 天线。
      */
     private static final String[] MODEL_NAMES = {
-            "装载机", "挖掘机", "平地机", "推土机", "GNSS天线"
+            "装载机", "挖掘机", "平地机", "推土机", "压路机", "GNSS天线"
     };
 
     /**
@@ -41,6 +41,8 @@ public class MainActivity extends AppCompatActivity {
             {"车身", "铲刀", "整机预览"},
             // 推土机
             {"车身", "推杆", "推土铲", "整机预览"},
+            // 压路机
+            {"车身", "辊筒", "整机预览"},
             // GNSS 天线
             {"天线"},
     };

@@ -36,7 +36,7 @@
 #include "LoaderLink.h"
 #include "LoaderBody.h"
 #include "GnssAntenna.h"
-#include "ExcavatorBody.h"
+#include "ExcavatorCrawlerBody.h"
 #include "ExcavatorBoom.h"
 #include "ExcavatorStick.h"
 #include "ExcavatorHydraulicWrist.h"
@@ -47,6 +47,8 @@
 #include "BulldozerBody.h"
 #include "BulldozerPushArm.h"
 #include "BulldozerBlade.h"
+#include "RollerBody.h"
+#include "RollerDrum.h"
 #include "MachineAssembly.h"
 
 // OSG 为静态库编译：需要显式注册 OBJ 模型读取插件（libosgdb_obj.a）
@@ -139,7 +141,8 @@ enum MachineId {
     MACHINE_EXCAVATOR = 1,   // 挖掘机
     MACHINE_GRADER = 2,      // 平地机
     MACHINE_BULLDOZER = 3,   // 推土机
-    MACHINE_GNSS = 4,        // GNSS 天线
+    MACHINE_ROLLER = 4,      // 压路机
+    MACHINE_GNSS = 5,        // GNSS 天线
 };
 
 /** 按 机型 + 部件 编号单独构建对应的参数化部件模型（只含一个部件）。 */
@@ -157,7 +160,7 @@ osg::Node* buildPartScene(int modelId, int partId) {
             break;
         case MACHINE_EXCAVATOR:         // 挖掘机
             switch (partId) {
-                case 0: { ExcavatorBody::Params p;           return ExcavatorBody::build(p); }
+                case 0: { ExcavatorCrawlerBody::Params p;           return ExcavatorCrawlerBody::build(p); }
                 case 1: { ExcavatorBoom::Params p;           return ExcavatorBoom::build(p); }
                 case 2: { ExcavatorStick::Params p;          return ExcavatorStick::build(p); }
                 case 3: { ExcavatorHydraulicWrist::Params p; return ExcavatorHydraulicWrist::build(p); }
@@ -181,6 +184,14 @@ osg::Node* buildPartScene(int modelId, int partId) {
                 case 1: { BulldozerPushArm::Params p; return BulldozerPushArm::build(p); }
                 case 2: { BulldozerBlade::Params p;   return BulldozerBlade::build(p); }
                 case 3: return MachineAssembly::buildBulldozer();   // 整机预览
+                default: break;
+            }
+            break;
+        case MACHINE_ROLLER:            // 压路机
+            switch (partId) {
+                case 0: { RollerBody::Params p; return RollerBody::build(p); }
+                case 1: { RollerDrum::Params p; return RollerDrum::build(p); }
+                case 2: return MachineAssembly::buildRoller();      // 整机预览
                 default: break;
             }
             break;

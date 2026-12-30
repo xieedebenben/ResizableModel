@@ -28,7 +28,7 @@ bool LoaderBell::checkParams(const Params& p, std::string* reason) {
     return true;
 }
 
-osg::ref_ptr<osg::Group> LoaderBell::build(const LoaderBell::Params &p) {
+osg::Group* LoaderBell::build(const LoaderBell::Params &p) {
     std::string why;
     if (!checkParams(p, &why)) {
         __android_log_print(ANDROID_LOG_WARN, "LoaderBell", "invalid params: %s", why.c_str());

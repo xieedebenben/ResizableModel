@@ -15,14 +15,7 @@ bool ExcavatorStick::checkParams(const Params& p, std::string* reason) {
         if (reason) *reason = msg;
         return false;
     };
-    if (p.tipReachZ <= 0.0f || p.tipDropY <= 0.0f)
-        return fail("tipReachZ / tipDropY must be > 0");
-    if (p.width <= 0.0f || p.plateThickness <= 0.0f || p.sidePlateHeight <= 0.0f)
-        return fail("width / plateThickness / sidePlateHeight must be > 0");
-    if (2.0f * p.plateThickness >= p.width)
-        return fail("plateThickness too large: side plates overlap");
-    if (p.pinRadius <= 0.0f || p.crossTubeRadius <= 0.0f)
-        return fail("pinRadius / crossTubeRadius must be > 0");
+
     return true;
 }
 
@@ -31,35 +24,45 @@ osg::Group* ExcavatorStick::build(const Params& p) {
     if (!checkParams(p, &why)) {
         __android_log_print(ANDROID_LOG_WARN, "ExcavatorStick", "invalid params: %s", why.c_str());
     }
+
+    float pinRadius = p.length * 0.05f; // 轴销半径
+    float tipPintT = p.length * 0.1f;  // 销长度
+
+    osg::Vec3 rootPinPoint = osg::Vec3(0.0f, 0.0f, 0.0f);
+    osg::Vec3 tipPinPoint = osg::Vec3(0.0f, p.length, 0.0f);
+
+    osg::Vec3 hydraulicPinPoint = osg::Vec3(0.0f, p.length * -0.15f, p.length * 0.1f);
+
     ModelBuilder mesh;
 
-    const float halfW = p.width * 0.5f;
-    const float tipY = -p.tipDropY;
-    const float tipZ = -p.tipReachZ;
-    const float midY = tipY * 0.5f;
-    const float midZ = tipZ * 0.5f;
+    // 根部销轴
+    mesh.cylinderX(rootPinPoint.x() - tipPintT * 0.5f + 0.001f, rootPinPoint.x() + tipPintT * 0.5f - 0.001f,
+                   rootPinPoint.y(), rootPinPoint.z(),
+                   pinRadius, p.bodyColor, 24);
+    mesh.cylinderX(rootPinPoint.x() - tipPintT * 0.5f, rootPinPoint.x() + tipPintT * 0.5f,
+                   rootPinPoint.y(), rootPinPoint.z(),
+                   pinRadius * 0.6f, p.pinColor, 24);
 
-    // 左右侧板：从后端销到前端销的直线箱形梁，截面略微收窄
-    for (int sx = -1; sx <= 1; sx += 2) {
-        const float x = sx * halfW;
-        std::vector<osg::Vec3> path;
-        path.push_back(osg::Vec3(x, 0.0f, 0.0f));
-        path.push_back(osg::Vec3(x, midY, midZ));
-        path.push_back(osg::Vec3(x, tipY, tipZ));
-        mesh.beam(path, p.plateThickness, p.plateThickness,
-                  p.sidePlateHeight, p.sidePlateHeight * 0.75f, p.bodyColor);
-    }
+    // 前端销轴
+    mesh.cylinderX(tipPinPoint.x() - tipPintT * 0.5f + 0.001f, tipPinPoint.x() + tipPintT * 0.5f - 0.001f,
+                   tipPinPoint.y(), tipPinPoint.z(),
+                   pinRadius, p.bodyColor, 24);
+    mesh.cylinderX(tipPinPoint.x() - tipPintT * 0.5f, tipPinPoint.x() + tipPintT * 0.5f,
+                   tipPinPoint.y(), tipPinPoint.z(),
+                   pinRadius * 0.6f, p.pinColor, 24);
 
-    // 中部横管
-    mesh.cylinderX(-halfW, halfW, midY, midZ,
-                   p.crossTubeRadius, p.bodyColor, 14);
-
-    // 两端销轴
-    const float pinReach = halfW + p.plateThickness + 0.03f;
-    mesh.cylinderX(-pinReach, pinReach, 0.0f, 0.0f,
-                   p.pinRadius, p.pinColor, 16);
-    mesh.cylinderX(-pinReach, pinReach, tipY, tipZ,
-                   p.pinRadius, p.pinColor, 16);
+    // 液压销轴
+    mesh.cylinderX(hydraulicPinPoint.x() - tipPintT * 0.5f + 0.001f, hydraulicPinPoint.x() + tipPintT * 0.5f - 0.001,
+                   hydraulicPinPoint.y(), hydraulicPinPoint.z(),
+                   pinRadius, p.bodyColor, 24);
+    // 大臂后半段
+    std::vector<osg::Vec3> polePoints;
+    polePoints.push_back(osg::Vec3(tipPinPoint.x(), tipPinPoint.y(), tipPinPoint.z() + pinRadius));
+    polePoints.push_back(osg::Vec3(tipPinPoint.x(), tipPinPoint.y(), tipPinPoint.z() - pinRadius));
+    polePoints.push_back(osg::Vec3(rootPinPoint.x(), rootPinPoint.y(), rootPinPoint.z() - pinRadius));
+    polePoints.push_back(osg::Vec3(hydraulicPinPoint.x(), hydraulicPinPoint.y(), hydraulicPinPoint.z() - pinRadius));
+    polePoints.push_back(osg::Vec3(hydraulicPinPoint.x(), hydraulicPinPoint.y(), hydraulicPinPoint.z() + pinRadius));
+    mesh.plateCentered(polePoints, tipPintT * 0.9f, p.bodyColor);
 
     osg::Group* root = new osg::Group;
     root->addChild(mesh.node());

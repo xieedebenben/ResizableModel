@@ -26,7 +26,7 @@ if(ANDROID_ABI STREQUAL "arm64-v8a")
             LoaderBoom.cpp
             LoaderBody.cpp
             GnssAntenna.cpp
-            ExcavatorBody.cpp
+            ExcavatorCrawlerBody.cpp
             ExcavatorBoom.cpp
             ExcavatorStick.cpp
             ExcavatorHydraulicWrist.cpp
@@ -37,6 +37,8 @@ if(ANDROID_ABI STREQUAL "arm64-v8a")
             BulldozerBody.cpp
             BulldozerPushArm.cpp
             BulldozerBlade.cpp
+            RollerBody.cpp
+            RollerDrum.cpp
     )
     set(OSG_EXTRA_LIBS
             osgdb_obj

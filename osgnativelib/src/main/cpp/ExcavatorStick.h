@@ -20,13 +20,7 @@
 class ExcavatorStick {
 public:
     struct Params {
-        float tipReachZ      = 2.60f;  // 两端销的前向距离（Z = -tipReachZ）
-        float tipDropY       = 2.20f;  // 前端销相对后端销的下降量
-        float width          = 0.50f;  // 两侧板中心距
-        float plateThickness = 0.035f; // 侧板板厚（X 方向）
-        float sidePlateHeight = 0.34f; // 侧板截面高度
-        float pinRadius      = 0.065f; // 两端销轴半径
-        float crossTubeRadius = 0.075f;// 中部横管半径
+        float length         = 2.60f;  // 小臂长 两端销的前向距离（Z = -tipReachZ）
 
         osg::Vec4 bodyColor = osg::Vec4(1.00f, 0.85f, 0.14f, 1.0f);
         osg::Vec4 pinColor  = osg::Vec4(0.72f, 0.74f, 0.77f, 1.0f);

@@ -4,7 +4,7 @@
 // ============================================================================
 // MachinePartUtils.h — 工程机械共用简化几何工具
 //
-// 供 ExcavatorBody / GraderBody / BulldozerBody 复用：履带行走机构、车轮、
+// 供 ExcavatorCrawlerBody / GraderBody / BulldozerBody 复用：履带行走机构、车轮、
 // 驾驶室。坐标约定与 LoaderBody 一致（Y-up、X 左右、Z 前->后、前方为 -Z、
 // 地面 Y=0，单位米）。所有几何只用 ModelBuilder 的 box/cylinder/quad 拼出，
 // 不做液压、不做贴图、不做模型文件加载。

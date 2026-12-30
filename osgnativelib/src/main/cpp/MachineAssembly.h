@@ -18,7 +18,7 @@
 #include "BulldozerBlade.h"
 #include "BulldozerBody.h"
 #include "BulldozerPushArm.h"
-#include "ExcavatorBody.h"
+#include "ExcavatorCrawlerBody.h"
 #include "ExcavatorBoom.h"
 #include "ExcavatorBucket.h"
 #include "ExcavatorHydraulicWrist.h"
@@ -26,6 +26,8 @@
 #include "ExcavatorTiltWrist.h"
 #include "GraderBlade.h"
 #include "GraderBody.h"
+#include "RollerBody.h"
+#include "RollerDrum.h"
 
 namespace MachineAssembly {
 
@@ -39,7 +41,7 @@ inline osg::MatrixTransform* placed(osg::Node* child, const osg::Vec3& pos) {
 
 /** 挖掘机：车身 -> 大臂 -> 小臂 -> 液压手腕 -> 倾斜手腕 -> 铲斗。 */
 inline osg::Group* buildExcavator() {
-    ExcavatorBody::Params bodyP;
+    ExcavatorCrawlerBody::Params bodyP;
     ExcavatorBoom::Params boomP;
     ExcavatorStick::Params stickP;
     ExcavatorHydraulicWrist::Params hydroP;
@@ -47,11 +49,12 @@ inline osg::Group* buildExcavator() {
     ExcavatorBucket::Params bucketP;
 
     osg::ref_ptr<osg::Group> root = new osg::Group;
-    root->addChild(ExcavatorBody::build(bodyP));
+    root->addChild(ExcavatorCrawlerBody::build(bodyP));
 
-    const osg::Vec3 boomFoot(0.0f, bodyP.boomFootY, bodyP.boomFootZ);
-    const osg::Vec3 boomTip = boomFoot + osg::Vec3(0.0f, boomP.tipRiseY, -boomP.tipReachZ);
-    const osg::Vec3 stickTip = boomTip + osg::Vec3(0.0f, -stickP.tipDropY, -stickP.tipReachZ);
+    //const osg::Vec3 boomFoot(0.0f, bodyP.boomFootY, bodyP.boomFootZ);
+    const osg::Vec3 boomFoot(0.0f, 0.0f, 0.0f);
+    const osg::Vec3 boomTip = boomFoot;// + osg::Vec3(0.0f, boomP.tipRiseY, -boomP.tipReachZ);
+    const osg::Vec3 stickTip = boomTip;// + osg::Vec3(0.0f, -stickP.tipDropY, -stickP.tipReachZ);
     const osg::Vec3 hydroTip = stickTip + osg::Vec3(0.0f, -hydroP.length, 0.0f);
     const osg::Vec3 tiltTip = hydroTip + osg::Vec3(0.0f, -tiltP.length, 0.0f);
 
@@ -92,6 +95,20 @@ inline osg::Group* buildBulldozer() {
                              bodyP.pushPinY - armP.dropY,
                              bodyP.pushPinZ - armP.armLength - 0.24f);
     root->addChild(placed(BulldozerBlade::build(bladeP), bladePos));
+    return root.release();
+}
+
+/** 压路机：车身 + 前部钢轮（钢轮轴心放在地面以上一个钢轮半径处，叉架销与车身铰座对齐）。 */
+inline osg::Group* buildRoller() {
+    RollerBody::Params bodyP;
+    RollerDrum::Params drumP;
+
+    osg::ref_ptr<osg::Group> root = new osg::Group;
+    root->addChild(RollerBody::build(bodyP));
+
+    const osg::Vec3 drumCenter(0.0f, drumP.drumRadius,
+                               bodyP.hingeZ - drumP.forkPivotZ);
+    root->addChild(placed(RollerDrum::build(drumP), drumCenter));
     return root.release();
 }
 

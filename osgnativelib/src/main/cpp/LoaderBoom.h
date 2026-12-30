@@ -49,7 +49,7 @@ public:
     static bool checkParams(const Params& params, std::string* reason = nullptr);
 
     /** 根据参数构建动臂（上述局部坐标系），返回可直接加入场景的 Group。 */
-    static osg::ref_ptr<osg::Group> build(const LoaderBoom::Params& params);
+    static osg::Group* build(const LoaderBoom::Params& params);
 };
 
 #endif  // LOADER_BOOM_H
