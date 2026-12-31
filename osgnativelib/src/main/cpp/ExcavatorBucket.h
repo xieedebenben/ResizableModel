@@ -23,11 +23,11 @@ public:
         float width           = 1.05f;   // 斗宽（X）
         float length          = 1.50f;   // 斗高（Y 方向）
         float kdepth          = 0.95f;   // 斗深（产尖到k点距离）
-        float mountLength     = 0.36f;   // 前后安装销中心距
+        float mountLength     = 0.50f;   // 前后安装销中心距
         float thickness       = 0.02f;   // 板厚 t（斗体板与耳板通用）
 
         float angleDegPin     = 108.0f;  // 产尖到主安装轴到前安装轴角度
-        float angleDegK       = 108.0f;  // 主安装轴到产尖到K点角度
+        float angleDegK       = 50.0f;  // 主安装轴到产尖到K点角度
 
         int   toothCount      = 5;       // 斗齿数 （0 表示不画齿）
         float toothLength     = 0.10f;   // 斗齿前伸长度
