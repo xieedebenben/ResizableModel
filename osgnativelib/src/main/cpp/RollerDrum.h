@@ -23,23 +23,11 @@
 class RollerDrum {
 public:
     struct Params {
-        float drumRadius           = 0.60f;  // 钢轮半径
-        float drumWidth            = 1.70f;  // 钢轮宽度（X）
-        int   drumSides            = 28;     // 钢轮圆周细分
-        float forkGap              = 0.05f;  // 叉架侧板与钢轮端面的间隙
-        float forkPlateThickness   = 0.08f;  // 叉架侧板厚度（X）
-        float forkPlateHalfWidth   = 0.11f;  // 叉架侧板沿臂方向的半宽
-        float forkPivotY           = 0.35f;  // 铰接销相对钢轮轴心的 Y 偏移
-        float forkPivotZ           = 0.90f;  // 铰接销相对钢轮轴心的 Z 偏移
-        float pivotPinRadius       = 0.06f;  // 铰接销半径
-        float axleRadius           = 0.07f;  // 钢轮中心轴半径
-        float hubRadius            = 0.15f;  // 端部轴承座半径
-        float scraperThickness     = 0.04f;  // 刮泥板厚度
+        float radius           = 0.60f;  // 钢轮半径
+        float width            = 1.70f;  // 钢轮宽度（X）
 
         osg::Vec4 drumColor = osg::Vec4(0.72f, 0.74f, 0.77f, 1.0f);
-        osg::Vec4 bodyColor = osg::Vec4(1.00f, 0.85f, 0.14f, 1.0f);
         osg::Vec4 darkColor = osg::Vec4(0.10f, 0.11f, 0.13f, 1.0f);
-        osg::Vec4 pinColor  = osg::Vec4(0.72f, 0.74f, 0.77f, 1.0f);
     };
 
     /** 参数合理性检查（只校验，不修改参数、不创建几何）。 */

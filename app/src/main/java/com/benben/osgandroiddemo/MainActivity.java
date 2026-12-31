@@ -42,7 +42,7 @@ public class MainActivity extends AppCompatActivity {
             // 推土机
             {"车身", "推杆", "推土铲", "整机预览"},
             // 压路机
-            {"车身", "辊筒", "整机预览"},
+            {"车身", "推臂", "辊筒", "整机预览"},
             // GNSS 天线
             {"天线"},
     };

@@ -190,8 +190,9 @@ osg::Node* buildPartScene(int modelId, int partId) {
         case MACHINE_ROLLER:            // 压路机
             switch (partId) {
                 case 0: { RollerBody::Params p; return RollerBody::build(p); }
-                case 1: { RollerDrum::Params p; return RollerDrum::build(p); }
-                case 2: return MachineAssembly::buildRoller();      // 整机预览
+                case 1: { RollerArm::Params p; return RollerArm::build(p); }
+                case 2: { RollerDrum::Params p; return RollerDrum::build(p); }
+                case 3: return MachineAssembly::buildRoller();      // 整机预览
                 default: break;
             }
             break;

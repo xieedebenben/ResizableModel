@@ -28,6 +28,7 @@
 #include "GraderBody.h"
 #include "RollerBody.h"
 #include "RollerDrum.h"
+#include "RollerArm.h"
 
 namespace MachineAssembly {
 
@@ -101,13 +102,15 @@ inline osg::Group* buildBulldozer() {
 /** 压路机：车身 + 前部钢轮（钢轮轴心放在地面以上一个钢轮半径处，叉架销与车身铰座对齐）。 */
 inline osg::Group* buildRoller() {
     RollerBody::Params bodyP;
+    RollerArm::Params armP;
     RollerDrum::Params drumP;
 
     osg::ref_ptr<osg::Group> root = new osg::Group;
+    root->addChild(RollerArm::build(armP));
     root->addChild(RollerBody::build(bodyP));
 
-    const osg::Vec3 drumCenter(0.0f, drumP.drumRadius,
-                               bodyP.hingeZ - drumP.forkPivotZ);
+
+    const osg::Vec3 drumCenter(0.0f, 0.0f, bodyP.hingeZ);
     root->addChild(placed(RollerDrum::build(drumP), drumCenter));
     return root.release();
 }

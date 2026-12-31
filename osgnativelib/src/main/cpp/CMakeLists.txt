@@ -38,6 +38,7 @@ if(ANDROID_ABI STREQUAL "arm64-v8a")
             BulldozerPushArm.cpp
             BulldozerBlade.cpp
             RollerBody.cpp
+            RollerArm.cpp
             RollerDrum.cpp
     )
     set(OSG_EXTRA_LIBS
